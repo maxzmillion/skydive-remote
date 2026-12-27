@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1118"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Skydive Remote</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=13">
+<script src="mic.js?v=11" defer></script><script src="reader.js?v=11" defer></script><script src="speaker.js?v=11" defer></script><script src="app.js?v=13" defer></script>
+</head><body>
+<svg width="0" height="0" class="sprites" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2l-2 7H4l7 3-1 10 4-8 7-1-6-3z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/></symbol>
+<symbol id="pointer" viewBox="0 0 24 24"><path d="M4 3l16 9-7 1-3 7z"/></symbol>
+<symbol id="keyboardGlyph" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M9 15h6"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M12 3v9M6.5 5.8a9 9 0 1 0 11 0"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 20h6v-6M4 4l6.5 6.5M20 20l-6.5-6.5"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></symbol>
+<symbol id="loud" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+</svg>
+<main>
+<header id="brand"><img src="mark.svg" alt="" width="34" height="34"><div><h1>Skydive Remote</h1><small id="subtitle">Private connection / v13</small></div>
+<button id="sound" hidden title="Listen to PC sound" aria-label="PC sound" aria-pressed="false"><svg aria-hidden="true"><use href="#quiet"/></svg><span>Sound</span></button>
+<button id="disconnect" hidden title="Disconnect phone" aria-label="Disconnect"><svg><use href="#exit"/></svg>End</button></header>
+<section id="pair" class="card">
+<div class="illus"><svg><use href="#monitor"/></svg></div>
+<h2 id="pairTitle">Connect to your PC</h2>
+<p id="pairMsg" role="status">Enter the one-time code on the PC, or scan its QR code with your iPhone camera.</p>
+<section id="windowsRecovery" class="recovery" hidden aria-label="Windows recovery">
+ <p id="recoveryStatus" role="status">Windows needs to be unlocked before Skydive Remote can control it.</p>
+ <div id="recoveryReady" hidden>
+  <label for="recoveryAddress">Private PC address in RustDesk</label>
+  <div class="recoveryAddress"><input id="recoveryAddress" readonly aria-label="RustDesk address"><button type="button" id="copyRecovery">Copy</button></div>
+  <a id="openRecovery" class="primary recoveryButton" href="shortcuts://run-shortcut?name=Open%20RustDesk">Open RustDesk</a>
+  <p class="recoverySteps">If the shortcut is not installed, open RustDesk manually and tap your saved PC connection. Enter your Windows Hello PIN on the actual Windows sign-in screen, then return here.</p>
+  <details><summary>First-time iPhone setup</summary><p>Install RustDesk. Connect using the private address above and your separate RustDesk password. Save the PC as a favorite. To open it from this page, create an iPhone Shortcut named <strong>Open RustDesk</strong> with the Open App action set to RustDesk.</p><a href="https://apps.apple.com/us/app/rustdesk-remote-desktop/id1581225015" target="_blank" rel="noopener noreferrer">Get RustDesk for iPhone</a></details>
+ </div>
+ <button type="button" class="wide" id="checkWindows">I've unlocked Windows — check again</button>
+ <small id="recoveryFeedback" role="status"></small>
+ <p class="recoverySteps">Your Windows PIN is never entered or stored here. Face ID will reconnect Skydive Remote once Windows is unlocked.</p>
+</section>
+<button type="button" class="primary wide" id="unlock" hidden>Unlock with passkey</button>
+<button type="button" class="wide" id="retryAccess" hidden>Check connection</button>
+<form id="auth"><input type="text" id="pin" inputmode="numeric" placeholder="0000 0000" maxlength="9" autocomplete="one-time-code" aria-label="Pairing code">
+<button class="primary" id="join" type="submit">Connect</button></form>
+<div class="note">Keep Tailscale on and the PC awake. The session opens in view-only mode with your phone mic off.</div>
+</section>
+<section hidden id="remote">
+<div id="landscapeUI" hidden>
+<div id="veil" hidden></div>
+<div id="floatDock"></div>
+<button id="edge" aria-expanded="false" aria-label="Open remote controls" aria-controls="drawer"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+<aside id="drawer" aria-label="Remote controls" hidden></aside>
+</div>
+<div id="viewer">
+<div class="bar" id="viewBar">
+<div class="seg" role="group" aria-label="View"><button id="desktopTab" aria-pressed="true" aria-controls="deskPanel">Desktop</button><button id="replyTab" aria-pressed="false" aria-controls="replyPanel">Replies<span id="replyCount" hidden></span></button></div>
+<label id="followLabel"><input type="checkbox" id="followReplies" checked aria-label="Automatically show new replies">Auto</label>
+<span id="fps"></span><select aria-label="Video quality" id="quality"><option value="data">Low data</option><option value="balanced" selected>Balanced</option><option value="sharp">Sharp</option><option value="detail">Full HD</option></select></div>
+<div id="deskPanel">
+<div id="stage"><span id="waiting">Connecting to screen…</span><canvas id="screen"></canvas><span id="ring"></span></div>
+<div id="tools">
+<button id="touch" aria-pressed="false"><svg><use href="#pointer"/></svg>Control</button>
+<button id="keyboard"><svg><use href="#keyboardGlyph"/></svg>Type</button>
+<button id="fit"><svg><use href="#zoom"/></svg>Fit</button>
+<button id="fill"><svg><use href="#expand"/></svg>Fill</button>
+</div>
+<div id="gestureModes" class="seg" role="group" aria-label="Touch gesture mode" hidden>
+<button data-gesture="scroll" aria-pressed="true">Scroll</button><button data-gesture="drag" aria-pressed="false">Drag</button><button data-gesture="pan" aria-pressed="false">Pan</button>
+</div>
+<div id="keys" class="card" hidden>
+<form id="compose"><input id="text" autocomplete="off" autocapitalize="off" maxlength="256" placeholder="Text for the focused field"><button class="primary">Type</button></form>
+<div class="row"><button data-key="enter">Enter</button><button data-key="backspace">Delete</button><button data-key="tab">Tab</button><button data-key="esc">Esc</button></div>
+<small>Tap a text field on the PC first. Avoid passwords.</small></div>
+</div>
+<section id="replyPanel" hidden aria-label="Skydive replies">
+<div class="paper">
+<div class="bar"><button id="backDesk"><svg><use href="#chevron"/></svg>Desktop</button><strong id="replyTag">Skydive</strong><span id="readSource"></span></div>
+<div id="readout" tabindex="0" aria-live="polite" aria-atomic="true">
+<div id="readEmpty">Waiting for a Skydive reply</div>
+<div id="readText" hidden></div><img id="readImage" hidden alt="Original Skydive reply">
+</div>
+</div>
+<div id="readTools">
+<button id="older" aria-label="Previous reply" disabled>&#x2039;</button><span id="readIndex"></span><button id="newer" aria-label="Next reply" disabled>&#x203A;</button>
+<button id="changeSource" disabled>Original</button><button id="smaller" aria-label="Decrease reply size" disabled>A&#8722;</button><button id="larger" aria-label="Increase reply size" disabled>A+</button>
+</div>
+</section>
+</div>
+<div id="controls">
+<div id="stopStatus" role="status" aria-atomic="true" hidden><strong id="stopTitle"></strong><span id="stopDetail"></span></div>
+<div id="feedback" role="status">Tap to talk starts Skydive. Wait for Listening before speaking.</div>
+<div id="commands"><button id="launch"><svg><use href="#bolt"/></svg>Open Skydive</button><button id="halt" aria-label="Stop Skydive"><svg><use href="#stop"/></svg><span id="haltLabel">Stop</span></button></div>
+<div id="voice" class="card">
+<div class="bar"><strong>iPhone mic</strong><div class="seg"><button id="toggle" aria-pressed="true">Tap</button><button id="hold" aria-pressed="false">Hold</button></div></div>
+<label id="autoOption"><input type="checkbox" id="autoStart" checked>Auto-start Skydive</label>
+<small id="holdNote" hidden>Start Skydive first. Hold sends phone audio only.</small>
+<button id="talk" class="primary"><svg><use href="#mic"/></svg><span id="talkLabel">Tap to talk</span><span id="meter"><i></i><i></i><i></i><i></i><i></i></span></button>
+<div class="bar"><small id="audioState">Mic off</small><small id="delivery"></small></div>
+</div>
+<div id="trustBox" class="trust" hidden>
+<div id="keyOffer" class="card" hidden>
+<strong>Return without a QR code</strong>
+<p>Choose Apple Passwords to save a passkey. Bookmark this page, then use Face ID or your device passcode when you return.</p>
+<button id="saveKey" class="primary wide">Save passkey</button>
+<small id="keyMessage" role="status"></small>
+</div>
+<div id="keySaved" hidden><strong>Passkey saved</strong>
+<small>End disconnects your iPhone. Skydive may keep listening on the PC. Use Stop first and wait for confirmation. Return with Unlock with passkey.</small></div>
+<div id="temporary"><label><input type="checkbox" id="remember">Reconnect for 8 hours on this iPhone</label>
+<small id="rememberInfo">Optional. Return in this browser without another PIN while the host is running. End forgets this device.</small>
+</div>
+<button id="pause" hidden>Pause &amp; return later</button></div>
+<details id="privacy"><summary>Controls &amp; privacy</summary>
+<p>Sound plays all audio sent to the PC’s default speakers, including alerts from other apps. It turns off when you leave or lock the remote. The iPhone volume buttons control playback. Use headphones to help keep PC sounds out of your voice commands.</p>
+<p>Auto looks for light and dark Skydive bubbles anywhere on the PC screen and opens Replies as they arrive. Choose Desktop to go back. With Auto off, only the Replies view scans for new bubbles. Control stays on the desktop until you switch views.</p>
+<p>Windows reads visible text locally. Recognition may miss bubbles or misread words and numbers. Use Original to check the image. The arrows browse the last 12 replies from this connection. Locking or leaving the page clears them.</p>
+<p>Turn your phone sideways for a full desktop view. Tap the right arrow for controls. Fit shows the whole screen. Fill uses the entire display and lets you drag to see the edges. Pinch to zoom. In portrait, Open Skydive zooms to the mic on the PC.</p>
+<p>The floating microphone turns red while active. Tap it to mute your phone or use the square to stop Skydive. Turn on Control and choose Scroll for vertical or horizontal swipes, Drag to hold and move the Windows mouse, or Pan to move the zoomed view. Hold still, then lift for a right-click. Pinch to zoom in any mode.</p>
+<p>With Auto-start Skydive on, Tap to talk asks the PC to start Skydive before sending phone audio. Wait for Listening on the toolbar. Tap to mute turns off the phone mic. Skydive may still be listening on the PC.</p>
+<p>To start manually, turn off Auto-start Skydive. Use Open Skydive, then press your Stream Deck key while Skydive has focus. Return here and tap to talk. Hold mode always sends phone audio only.</p>
+<p>Use CABLE Output as the PC microphone. Audio goes to that input, including any other app using it. The level meter measures your phone. Delivery counts audio accepted by Windows.</p>
+<p>Stop mutes this phone immediately and asks the PC to end the Skydive task. Wait for Stop confirmed. If the PC cannot confirm, check the toolbar and use its square Stop button if needed.</p>
+<p>End, switching apps and losing the connection can leave Skydive listening. End closes the feed and phone mic, clears temporary access and keeps a saved passkey. To revoke it, choose Forget iPhone on the PC. Live sessions last up to 30 minutes.</p></details>
+</div>
+</section>
+</main></body></html>
