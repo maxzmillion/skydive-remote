@@ -38,6 +38,8 @@ The original project source is MIT licensed; third-party software and Python dep
 
 ## Windows screen-recording permission (Skydive setup)
 
+The installer checks the current user's ChatGPT screenshot-border consent before installing. If the permission is off, pending, or cannot be verified, it offers to open the exact Settings page and rechecks after you return. You can skip this step and continue installing; complete native Skydive setup later. The check is best-effort and read-only. To check again without installing or opening Settings, run `python -B install_community.py --check-screen-permission` from the extracted source folder.
+
 Before relying on remote voice control, finish native Skydive setup locally on the Windows PC. If **Set Up Skydive** repeatedly opens at **Skydive works with Windows → Screen Recording**, disappears when you move the mouse, or the toolbar reports **Couldn't start the task**, check the ChatGPT-specific screenshot-border permission. This was observed on Windows 11 even when ordinary screen capture and microphone access were allowed; it is a troubleshooting step, not a guaranteed fix for every startup error.
 
 1. Open Windows **Settings → Privacy & security → Screenshot borders**. Alternatively, search Settings for **Screenshot borders**, or press Win+R, enter `ms-settings:privacy-graphicscapturewithoutborder`, and press Enter.
