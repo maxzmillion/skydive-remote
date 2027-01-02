@@ -1,5 +1,7 @@
 # Skydive Remote for Windows
 
+**Windows setup or recurring screen-recording prompt:** Open **Settings → Privacy & security → Screenshot borders** and check the individual **ChatGPT** switch under **Let apps turn off the screenshot border**. If you consent to borderless capture, turn that switch On yourself. See [Windows screen-recording permission (Skydive setup)](README.md#windows-screen-recording-permission-skydive-setup) for the exact steps, direct Settings shortcut, privacy implications, and local test procedure. Skydive Remote never changes this permission automatically.
+
 This prototype sends the PC's primary display and optional speaker sound to Safari and passes your phone microphone to VB-CABLE. Skydive runs in ChatGPT on Windows. The phone displays Skydive's responses and does not synthesize speech.
 
 ## Start on the PC
