@@ -35,3 +35,14 @@ This initial-release installer deliberately refuses to overwrite an existing sta
 - Never share a production state directory, live QR, passkey registration, recovery marker, passwords, or actual network addresses in an issue.
 
 The original project source is MIT licensed; third-party software and Python dependencies remain subject to their own terms. No third-party installer, executable, account, or credential is included. OpenAI features and usage remain subject to the user's ChatGPT/Codex access and plan.
+
+## Windows screen-recording permission (Skydive setup)
+
+Before relying on remote voice control, finish native Skydive setup locally on the Windows PC. If **Set Up Skydive** repeatedly opens at **Skydive works with Windows → Screen Recording**, disappears when you move the mouse, or the toolbar reports **Couldn't start the task**, check the ChatGPT-specific screenshot-border permission. This was observed on Windows 11 even when ordinary screen capture and microphone access were allowed; it is a troubleshooting step, not a guaranteed fix for every startup error.
+
+1. Open Windows **Settings → Privacy & security → Screenshot borders**. Alternatively, search Settings for **Screenshot borders**, or press Win+R, enter `ms-settings:privacy-graphicscapturewithoutborder`, and press Enter.
+2. Confirm **Screenshot border settings access** and **Let apps turn off the screenshot border** are On. Expand the latter if needed.
+3. Find **ChatGPT** in the application list and, if you consent to native Skydive capturing without the usual Windows screenshot border, turn its individual switch **On**. Do not change unrelated apps or override administrator-managed policies.
+4. Return to native Skydive, complete its setup if prompted, and retry **Open Skydive → Tap to talk** from your iPhone. Verify listening and Stop locally before leaving the PC.
+
+Screenshot-border access is separate from ordinary Windows screen capture and microphone permissions. It permits the selected app to capture without the visible screenshot border, so make an informed local choice and keep sensitive windows closed. Skydive Remote never changes these privacy settings or approves them automatically. If the option is already On, unavailable or the problem persists, check native ChatGPT/Skydive setup and seek support rather than weakening other security settings. See [Microsoft's Windows Settings documentation](https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings) and [screen-capture documentation](https://learn.microsoft.com/en-us/windows/uwp/audio-video-camera/screen-capture).
